@@ -12,6 +12,8 @@
 
 </div>
 
+**[▶ Abrir a demonstração](https://capacivindustria-sandbox.mxapps.io)**
+
 > MVP desenvolvido como projeto de portfólio para uma entrevista de estágio em desenvolvimento front-end.
 > Todas as pessoas, cargos, cursos e números são fictícios.
 
@@ -199,7 +201,9 @@ A licença local de avaliação limita o número de sessões simultâneas. Se o 
 
 ## Demonstração online
 
-🔗 *Publicação no Mendix Cloud pendente.*
+🔗 **https://capacivindustria-sandbox.mxapps.io**
+
+Sem login: use o alternador **Visão do gestor / Visão do colaborador**. O ambiente gratuito do Mendix hiberna sem uso e pode levar alguns segundos para acordar.
 
 ## Estrutura
 
