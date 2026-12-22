@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="utf-8" />
+        <title>Entrar · Capaciv Indústria</title>
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <meta name="apple-mobile-web-app-capable" content="yes" />
+
+        {{themecss}} {{appicons}} {{manifest}} {{startupimages}}
+    </head>
+
+    <body class="cv-login-body">
+        <main class="cv-login">
+            <section class="cv-login-card">
+                <div class="cv-login-brand"><span class="sidebar-brand-logo"></span><strong>Capaciv Indústria</strong></div>
+                <h1 id="loginHeader">Acesso do gestor</h1>
+                <p>Entre para cadastrar profissionais e atualizar competências.</p>
+                <form id="loginForm" autocomplete="off">
+                    <div id="loginMessage" class="alert alert-danger"></div>
+                    <div class="form-group">
+                        <label class="control-label" id="usernameLabel" for="usernameInput">Usuário</label>
+                        <input id="usernameInput" class="form-control" type="text" autocorrect="off" autocapitalize="none" autocomplete="username" />
+                    </div>
+                    <div class="form-group">
+                        <label class="control-label" id="passwordLabel" for="passwordInput">Senha</label>
+                        <div class="inputwrapper">
+                            <input id="passwordInput" class="form-control" type="password" autocomplete="current-password" />
+                            <span class="glyphicon glyphicon-eye-close" id="passwordToggle"></span>
+                        </div>
+                    </div>
+                    <button id="loginButton" type="submit" class="btn btn-primary btn-lg">Entrar</button>
+                </form>
+                <a class="cv-login-back" href="index.html">← Voltar à demonstração (somente leitura)</a>
+            </section>
+        </main>
+        <script>
+            window.i18nMap = {
+                username: "Usuário", password: "Senha", loginButton: "Entrar", loginHeader: "Acesso do gestor", cancel: "Cancelar", goHomeButton: "Voltar ao início",
+                http401: "Usuário ou senha incorretos.", http402: "A licença atual não permite mais sessões simultâneas.", http403: "Você não tem permissão para acessar esta página.",
+                http404: "Servidor não encontrado.", http419: "Sua sessão expirou. Entre novamente.", http460: "Você saiu porque entrou em outro local.",
+                http500: "Ocorreu um erro interno no servidor.", http503: "Serviço indisponível.", httpdefault: "Não foi possível entrar."
+            };
+        </script>
+
+        <script src="js/login.js?{{cachebust}}"></script>
+        <script src="js/toggle-password.js?{{cachebust}}"></script>
+    </body>
+</html>
