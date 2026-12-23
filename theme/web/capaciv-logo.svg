@@ -1,9 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Capaciv Indústria">
-  <rect width="48" height="48" rx="12" fill="#124559"/>
+  <rect x="1" y="1" width="46" height="46" rx="10" fill="#16181B" stroke="#CDA962" stroke-width="1.5"/>
   <!-- fábrica: telhado em dente de serra com degraus que sobem -->
-  <path d="M9 39V29l9-5v5l9-7v6l12-9v20z" fill="#F1F5F9"/>
+  <path d="M9 39V29l9-5v5l9-7v6l12-9v20z" fill="#F4F4F1"/>
   <!-- evolução conectada: trajetória com nós -->
-  <path d="M10 21l9-6 8 2 11-9" fill="none" stroke="#2DD4BF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="10" cy="21" r="2.6" fill="#2DD4BF"/><circle cx="19" cy="15" r="2.6" fill="#2DD4BF"/><circle cx="38" cy="8" r="3.4" fill="#2DD4BF"/>
-  <path d="M15 34h4v5h-4zM25 34h4v5h-4z" fill="#124559"/>
+  <path d="M10 21l9-6 8 2 11-9" fill="none" stroke="#CDA962" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="10" cy="21" r="2.6" fill="#CDA962"/><circle cx="19" cy="15" r="2.6" fill="#CDA962"/><circle cx="38" cy="8" r="3.4" fill="#CDA962"/>
+  <path d="M15 34h4v5h-4zM25 34h4v5h-4z" fill="#16181B"/>
 </svg>

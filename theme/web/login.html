@@ -11,10 +11,18 @@
 
     <body class="cv-login-body">
         <main class="cv-login">
-            <section class="cv-login-card">
+            <aside class="cv-login-aside">
                 <div class="cv-login-brand"><span class="sidebar-brand-logo"></span><strong>Capaciv Indústria</strong></div>
-                <h1 id="loginHeader">Acesso ao Capaciv</h1>
-                <p>Entre com a sua conta de gestor ou de colaborador.</p>
+                <div>
+                    <h2>Saiba o que cada equipe domina e o que falta aprender.</h2>
+                    <p>Competências, lacunas e capacitações de equipes industriais num só lugar.</p>
+                </div>
+                <div class="cv-mosaic" aria-hidden="true"><span class="g"></span><span></span><span class="m"></span><span></span><span></span><span class="g"></span><span class="g"></span><span class="m"></span><span></span><span></span><span class="m"></span><span class="r"></span><span class="g"></span><span class="m"></span><span></span><span class="r"></span><span class="m"></span><span class="m"></span><span></span><span></span><span class="m"></span><span class="g"></span><span class="m"></span><span class="g"></span></div>
+            </aside>
+            <div class="cv-login-side">
+            <section class="cv-login-card">
+                <h1 id="loginHeader">Entrar</h1>
+                <p>Conta de gestor ou de colaborador.</p>
                 <form id="loginForm" autocomplete="off">
                     <div id="loginMessage" class="alert alert-danger"></div>
                     <div class="form-group">
@@ -30,12 +38,14 @@
                     </div>
                     <button id="loginButton" type="submit" class="btn btn-primary btn-lg">Entrar</button>
                 </form>
-                <a class="cv-login-back" href="index.html">← Voltar à demonstração pública</a>
+                <a class="cv-login-back" href="index.html">Ver a demonstração sem login</a>
+                <span class="cv-login-note">Todos os dados são fictícios.</span>
             </section>
+            </div>
         </main>
         <script>
             window.i18nMap = {
-                username: "Usuário", password: "Senha", loginButton: "Entrar", loginHeader: "Acesso ao Capaciv", cancel: "Cancelar", goHomeButton: "Voltar ao início",
+                username: "Usuário", password: "Senha", loginButton: "Entrar", loginHeader: "Entrar", cancel: "Cancelar", goHomeButton: "Voltar ao início",
                 http401: "Usuário ou senha incorretos.", http402: "A licença atual não permite mais sessões simultâneas.", http403: "Você não tem permissão para acessar esta página.",
                 http404: "Servidor não encontrado.", http419: "Sua sessão expirou. Entre novamente.", http460: "Você saiu porque entrou em outro local.",
                 http500: "Ocorreu um erro interno no servidor.", http503: "Serviço indisponível.", httpdefault: "Não foi possível entrar."

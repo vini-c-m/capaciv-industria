@@ -4,8 +4,8 @@
 
 **Identifique lacunas de competências industriais e receba um plano de capacitação priorizado.**
 
-![Mendix](https://img.shields.io/badge/Mendix-11.18-0A2540)
-![Interface](https://img.shields.io/badge/interface-pt--BR-f5a524)
+![Mendix](https://img.shields.io/badge/Mendix-11.18-16181B)
+![Interface](https://img.shields.io/badge/interface-pt--BR-CDA962)
 ![Dados](https://img.shields.io/badge/dados-100%25%20fict%C3%ADcios-1f8a5b)
 
 <img src="docs/img/painel.png" alt="Painel do Capaciv Indústria" width="820">
@@ -69,7 +69,7 @@ As senhas não fazem parte do repositório, do modelo nem do `.mpk`.
 - **Capacitações:** um curso por lacuna, classificado em prioridade Alta, Média ou Baixa.
 - **Validações:** campos obrigatórios, nível entre 0 e 5 e competência sem duplicidade.
 - **Acesso:** login nativo do Mendix, página inicial por perfil, logout e troca de senha.
-- **Identidade própria:** tema SCSS sobre o Atlas UI, tipografia Inter, ícones, microinterações e respeito a *reduzir movimento*.
+- **Identidade própria:** grafite e latão sobre o Atlas UI, tipografia Inter, indicadores reunidos em um painel, níveis de competência em blocos e respeito a *reduzir movimento*.
 - **Responsivo:** no celular, a navegação vira barra inferior e as tabelas viram cartões.
 
 ### Regras de negócio
