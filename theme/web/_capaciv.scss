@@ -461,5 +461,16 @@ body:has(.cv-nav-colaborador) .region-sidebar .mx-navigationtree .navbar-inner >
 @media (max-width: 767px) {
     .cv-switch { display: flex; .btn { flex: 1 1 0; white-space: normal; } }
     // no celular o alternador substitui o item extra da barra inferior
-    .mx-scrollcontainer-horizontal > .mx-scrollcontainer-left.region-sidebar .mx-navigationtree .navbar-inner > ul > li:nth-child(7):last-child { display: none; }
+    .mx-scrollcontainer-horizontal > .mx-scrollcontainer-left.region-sidebar .mx-navigationtree .navbar-inner > ul > li:nth-child(n+7):last-child { display: none; }
 }
+
+// Contas (só o gestor vê; penúltimo item do menu)
+body:has(.cv-nav-contas) .region-sidebar .mx-navigationtree .navbar-inner > ul > li:nth-last-child(2) > a {
+    color: $cv-white !important; font-weight: 700;
+    background: linear-gradient(90deg, rgba(13, 148, 136, .42), rgba(13, 148, 136, .14)) !important;
+    box-shadow: inset 3px 0 0 $cv-teal-light !important;
+    [class*="mx-icon"], .glyphicon { color: $cv-teal-light !important; }
+}
+.cv-nav-contas .cv-row .cv-row-main { flex: 1 1 220px; }
+.cv-session { .mx-dataview-content { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; } }
+.cv-user { font-weight: 700; font-size: 13px; }

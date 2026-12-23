@@ -25,20 +25,40 @@ Equipes industriais mudam mais rápido do que os planos de treinamento. Sem uma 
 
 O Capaciv Indústria compara o nível atual de cada profissional com o exigido pela função desejada, calcula a compatibilidade e recomenda um curso para cada lacuna, do mais urgente ao menos urgente.
 
+## Acessos
+
+| Perfil | Como entra | O que faz |
+|---|---|---|
+| **Visitante** | sem login | consulta a demonstração, simula e responde o questionário demonstrativo, sem gravar nada |
+| **Colaborador** (`ana.moura`) | login | painel próprio, avaliações, feedback, histórico, recomendações, simulador e status das validações |
+| **Gestor** (`gestor.capaciv`) | login | painel, profissionais, matriz, capacitações, questionários, aprovação ou rejeição de níveis, histórico de validações e contas de colaboradores |
+
+As senhas não fazem parte do repositório, do modelo nem do `.mpk`.
+
+![Demonstração em GIF](docs/img/demo.gif)
+
 ## Área do colaborador
 
-Use o alternador **Visão do gestor / Visão do colaborador**, sem login.
-
-- **Painel individual:** compatibilidade, lacunas, competências, cursos recomendados e histórico comparado com a tentativa anterior.
+- **Painel individual:** compatibilidade, lacunas, níveis por competência, cursos recomendados e histórico comparado com a tentativa anterior.
 - **Questionários:** múltipla escolha, progresso, correção automática e feedback por questão.
-- **Demonstração pública:** o visitante responde o questionário demonstrativo e **nada é gravado**.
+- **Simulador próprio:** o profissional é definido no servidor pela sessão, nunca pelo navegador.
 - **Teoria não é prática:** o questionário sugere no máximo o nível 3, não é certificação e só altera o nível após validação do gestor. Níveis 4 e 5 exigem registro de evidência prática.
-- **Gestor:** gerencia questionários, consulta resultados e valida níveis, com recálculo de compatibilidade e recomendações.
-- **Gabarito protegido:** as questões são lidas apenas no servidor; o visitante não acessa as não demonstrativas.
 
 | Portal | Resultado |
 |---|---|
 | ![Portal](docs/img/colaborador.png) | ![Resultado](docs/img/resultado.png) |
+
+| Simulador do colaborador | Login |
+|---|---|
+| ![Simulador](docs/img/simulador-colaborador.png) | ![Login](docs/img/login.png) |
+
+## Área do gestor
+
+| Painel | Validações |
+|---|---|
+| ![Painel do gestor](docs/img/painel-gestor.png) | ![Validações](docs/img/validacoes.png) |
+
+![Contas de colaboradores](docs/img/contas.png)
 
 ## Funcionalidades
 
@@ -48,7 +68,7 @@ Use o alternador **Visão do gestor / Visão do colaborador**, sem login.
 - **Análise de compatibilidade:** percentual calculado automaticamente e comparação visual "atual x exigido".
 - **Capacitações:** um curso por lacuna, classificado em prioridade Alta, Média ou Baixa.
 - **Validações:** campos obrigatórios, nível entre 0 e 5 e competência sem duplicidade.
-- **Acesso:** visitante anônimo só consulta; cadastrar e editar exige login de gestor.
+- **Acesso:** login nativo do Mendix, página inicial por perfil, logout e troca de senha.
 - **Identidade própria:** tema SCSS sobre o Atlas UI, tipografia Inter, ícones, microinterações e respeito a *reduzir movimento*.
 - **Responsivo:** no celular, a navegação vira barra inferior e as tabelas viram cartões.
 
@@ -149,7 +169,8 @@ Painéis, matriz, simulador, portal e execução da prova usam entidades não pe
 | `ASU_DadosDemonstrativos` | Cria os dados fictícios na primeira execução |
 | `ACT_Prova_Concluir` | Corrige no servidor e sugere o nível teórico; grava só para colaborador autenticado |
 | `ACT_Tentativa_Validar` | Valida o nível e recalcula compatibilidade e recomendações |
-| `SUB_Gestor_Garantir`, `SUB_Colaborador_Garantir` | Cria a conta do gestor somente se uma senha for informada na configuração |
+| `SUB_Operacional` | Define no servidor se a sessão enxerga a demonstração pública ou os registros autenticados |
+| `ACT_Conta_Criar`, `ACT_Conta_Redefinir`, `ACT_Linha_Bloquear` | Gestão de contas, restrita ao perfil Colaborador |
 
 ```mermaid
 flowchart TD
@@ -176,26 +197,17 @@ flowchart TD
 3. Acesse <http://localhost:8080>. Os dados de demonstração são criados automaticamente.
 4. Sem login, o app é somente leitura.
 
-### Acesso de gestor
+### Contas no ambiente local
 
-Nenhuma senha acompanha o repositório ou o `.mpk`, e os usuários demo estão desativados. Para habilitar a edição no seu ambiente:
+Nenhuma conta acompanha o projeto. Para testar os perfis localmente, em *App Security > Demo users*, crie `gestor.capaciv` com o perfil **Gestor** e `ana.moura` com o perfil **Colaborador**; o Mendix gera as senhas. Desative os demo users antes de publicar.
 
-1. Informe um valor para a constante `Capaciv.SenhaGestorInicial`, de preferência como **valor privado** da configuração local (*App Settings > Configurations > Constants*), que não é versionado. Mínimo de 12 caracteres, com maiúscula, minúscula e número.
-2. Execute a aplicação. A conta `gestor` é criada na inicialização.
-3. Clique em **Entrar como gestor** e use `gestor` com a senha escolhida.
+### Segurança e isolamento
 
-O acesso de colaborador segue o mesmo modelo, com a constante `Capaciv.SenhaColaboradorInicial` e o usuário `colaborador`.
-
-Com as constantes vazias (padrão), nenhuma conta é criada.
-
-### Permissões
-
-| Ação | Visitante anônimo | Gestor |
-|---|:---:|:---:|
-| Ver painel, profissionais, análises e capacitações | ✅ | ✅ |
-| Cadastrar, editar, excluir e recalcular | ❌ | ✅ |
-
-As permissões são aplicadas no servidor (acesso por entidade e por microflow), não apenas ocultando botões.
+- Permissões aplicadas no servidor: entidades (com restrição XPath), páginas e microflows.
+- **Dois espaços de dados:** o visitante só enxerga os registros demonstrativos; contas autenticadas trabalham em uma cópia separada. Nada do que gestor ou colaborador gravam muda o que o visitante vê.
+- O colaborador acessa apenas o próprio profissional, identificado pelo usuário da sessão.
+- A gestão de contas só cria e altera contas do perfil Colaborador; o gestor não tem papel administrativo do Mendix.
+- Gabarito das avaliações lido somente no servidor.
 
 A licença local de avaliação limita o número de sessões simultâneas. Se o acesso parar de responder depois de muitas abas, reinicie a aplicação.
 
@@ -203,7 +215,7 @@ A licença local de avaliação limita o número de sessões simultâneas. Se o 
 
 🔗 **https://capacivindustria-sandbox.mxapps.io**
 
-Sem login: use o alternador **Visão do gestor / Visão do colaborador**. O ambiente gratuito do Mendix hiberna sem uso e pode levar alguns segundos para acordar.
+Sem login: use o alternador **Visão do gestor / Visão do colaborador**. O botão **Entrar** leva aos perfis autenticados. O ambiente gratuito do Mendix hiberna sem uso e pode levar alguns segundos para acordar.
 
 ## Estrutura
 
@@ -218,7 +230,7 @@ Sem login: use o alternador **Visão do gestor / Visão do colaborador**. O ambi
 ## Limitações do MVP
 
 - Setores, funções, requisitos, competências e cursos vêm dos dados demonstrativos e não têm telas de cadastro.
-- Sem tela de administração de usuários; a conta de colaborador é vinculada a um perfil fictício.
+- A conta do gestor é única e não há recuperação de senha por e-mail.
 - Refazer um questionário após o feedback é possível; por isso o nível depende da validação do gestor.
 - Não há testes unitários automatizados; a validação foi feita pelos fluxos na aplicação.
 
